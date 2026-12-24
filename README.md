@@ -17,7 +17,7 @@ This repository contains the analysis code for the paper.
 
 Zenodo: DOI to be added.
 
-The release covers the held-out test set: the primary tube of each of the 757 primary test individuals and of the 31 test individuals of the adaptation comparisons (1,551 slides). For every rare-event candidate it provides the BLUE v2 embedding, the filter scores that define the model input, cell position and morphology, a frozen cell-type call, SPECTRA's per-cell attribution (model-input cells of the primary analysis) and a 75 × 75 pixel four-channel 10x image of every model-input cell. `slides.csv` gives each slide's cancer type (or non-cancer group) and patient-level SPECTRA score. The release contains no patient identifiers. Its own README describes the file layout.
+The release covers the held-out test set: the two slides of the analysed blood tube of each of the 757 primary test individuals and of the 31 test individuals of the adaptation comparisons (1,551 slides). It gives the 512-dimensional BLUE v2 embedding of every cell that entered SPECTRA and each slide's cancer type or non-cancer group, identified by slide ID only. Its own README describes the file layout.
 
 SPECTRA's input cells are the events that pass three filters:
 
@@ -71,7 +71,7 @@ Machine-specific locations are read from environment variables:
 | `CELL_EXT_REFERENCE`, `NATURE_FIGURE_SKILL` | Optional: reference display transform and figure layout checks |
 | `SPECTRA_RELEASE_DIR`, `SPECTRA_SHARED_OUT` | Output folders for the data release and report copies |
 
-The scripts expect the per-slide caches from which the Zenodo release was exported. To start from the release, map each slide's embeddings and filter scores onto that layout.
+The scripts expect the per-slide caches from which the Zenodo release was exported. The release's embeddings are already filtered to SPECTRA's input cells, so they can be read as bags directly (the two slides of an individual share the first five characters of the slide ID).
 
 ## License
 
